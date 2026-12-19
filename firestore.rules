@@ -1,0 +1,37 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() {
+      return request.auth != null;
+    }
+    // An admin is anyone who has a document in "admins" named by their login email (lower case).
+    function isAdmin() {
+      return signedIn() && exists(/databases/$(database)/documents/admins/$(request.auth.token.email));
+    }
+
+    // Created by hand in the Firebase console only. A user can read just their own entry.
+    match /admins/{email} {
+      allow read: if signedIn() && request.auth.token.email == email;
+      allow write: if false;
+    }
+
+    match /jobs/{jobId} {
+      allow read: if signedIn();
+      allow create: if signedIn();
+      // staff may change the status only; admins may change anything
+      allow update: if isAdmin() ||
+        (signedIn() && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'updated']));
+      allow delete: if isAdmin();
+    }
+
+    // Commission amounts: admins only, so other staff cannot read them even through the API.
+    match /commissions/{jobId} {
+      allow read, write: if isAdmin();
+    }
+
+    match /meta/{docId} {
+      allow read, write: if signedIn();
+    }
+  }
+}

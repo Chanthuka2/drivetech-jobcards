@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#050608">
+<title>DriveTech Lanka - Job Cards</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="assets/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<section id="login" class="login" hidden>
+  <form id="loginForm" class="login-box" autocomplete="on">
+    <img src="assets/logo.png" alt="DriveTech Lanka (Pvt) Ltd" class="login-logo">
+    <h1>Job Cards</h1>
+    <label for="em">Email</label>
+    <input id="em" type="email" autocomplete="username" required>
+    <label for="pw">Password</label>
+    <div class="pw">
+      <input id="pw" type="password" autocomplete="current-password" required>
+      <button type="button" id="eye" class="eye" aria-label="Show password">
+        <svg id="eyeOn" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg>
+        <svg id="eyeOff" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" hidden><path d="M17.9 17.9A10.9 10.9 0 0 1 12 19c-7 0-11-7-11-7a19.8 19.8 0 0 1 5.1-5.9M9.9 5.1A10.4 10.4 0 0 1 12 5c7 0 11 7 11 7a19.7 19.7 0 0 1-3.2 4.2M1 1l22 22"/><path d="M14.1 14.1a3 3 0 1 1-4.2-4.2"/></svg>
+      </button>
+    </div>
+    <p id="loginErr" class="err" hidden></p>
+    <button class="btn acc wide" type="submit">Sign in</button>
+  </form>
+</section>
+
+<div id="shell" hidden>
+  <header class="top">
+    <img src="assets/logo.png" alt="DriveTech Lanka" class="top-logo">
+    <nav>
+      <button data-v="list" class="on">Jobs</button>
+      <button data-v="reports">Reports</button>
+      <button id="out" class="ghost">Sign out</button>
+    </nav>
+  </header>
+  <main id="app"><div class="msg">Loading...</div></main>
+</div>
+
+<div id="modal" class="modal" hidden></div>
+<div id="printArea"></div>
+
+<footer>Developed by JC</footer>
+
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
