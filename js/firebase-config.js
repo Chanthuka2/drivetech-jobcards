@@ -1,9 +1,9 @@
-// Paste your Firebase web app config here (Firebase console > Project settings > Your apps > Web app).
+// Firebase web app config (public identifiers; access is controlled by the Firestore rules and sign-in).
 export const firebaseConfig = {
-  apiKey: "PASTE_API_KEY",
-  authDomain: "PASTE_PROJECT_ID.firebaseapp.com",
-  projectId: "PASTE_PROJECT_ID",
-  storageBucket: "PASTE_PROJECT_ID.appspot.com",
-  messagingSenderId: "PASTE_SENDER_ID",
-  appId: "PASTE_APP_ID"
+  apiKey: "AIzaSyBG_ZFub_R7ROIu4ThPC90Q3fGZvjSgQvQ",
+  authDomain: "drivetech-jobcards.firebaseapp.com",
+  projectId: "drivetech-jobcards",
+  storageBucket: "drivetech-jobcards.firebasestorage.app",
+  messagingSenderId: "78806587001",
+  appId: "1:78806587001:web:bb9ba32297296e2239a6a8"
 };
